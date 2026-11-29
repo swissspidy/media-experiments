@@ -10,7 +10,7 @@ jobs:
     dependabot:
         name: Auto-merge
         runs-on: ubuntu-latest
-        if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'swissspidy' }}
+        if: ${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'swissspidy' }}
         steps:
             - name: Dependabot metadata
               id: metadata
