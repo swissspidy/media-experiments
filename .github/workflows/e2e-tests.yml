@@ -22,7 +22,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                wp: ['7.1-RC4']
+                wp: ['7.2-RC3']
                 shard: ['1/4', '2/4', '3/4', '4/4']
                 experimental: [false]
                 include:
@@ -122,7 +122,7 @@ jobs:
               run: |
                   npm run test:e2e -- --shard=${{ matrix.shard }}
               env:
-                  COLLECT_COVERAGE: ${{ matrix.wp == '7.1-RC4' }}
+                  COLLECT_COVERAGE: ${{ matrix.wp == '7.2-RC3' }}
 
             - name: Upload code coverage report
               uses: codecov/codecov-action@v7.1.1
@@ -130,7 +130,7 @@ jobs:
                   files: artifacts/e2e-coverage/coverage/codecov.json
                   flags: e2e
                   token: ${{ secrets.CODECOV_TOKEN }}
-              if: ${{ matrix.wp == '7.1-RC4' }}
+              if: ${{ matrix.wp == '7.2-RC3' }}
 
             - name: Get debug artifact name
               if: always()
