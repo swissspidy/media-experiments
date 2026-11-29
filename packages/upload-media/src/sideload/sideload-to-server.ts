@@ -29,6 +29,10 @@ export async function sideloadToServer(
 	// Create upload payload.
 	const data = new FormData();
 	data.append( 'file', file, file.name || file.type.replace( '/', '.' ) );
+	// Tells the server that this sideload is not part of core's
+	// client-side media pipeline, which uses the same endpoint
+	// but finalizes sub-sizes separately.
+	data.append( 'mexp_sideload', 'true' );
 	for ( const [ key, value ] of Object.entries( additionalData ) ) {
 		flattenFormData(
 			data,

@@ -115,12 +115,22 @@ function start_cross_origin_isolation_output_buffer(): void {
 
 	$coep = $is_safari ? 'require-corp' : 'credentialless';
 
+	/*
+	 * WordPress 7.2+ isolates the editor itself by sending a Document-Isolation-Policy
+	 * header on supported browsers (Chromium 137+). Sending COOP/COEP on top of that
+	 * is redundant and needlessly breaks cross-origin popups, so only send them
+	 * when core has not already isolated the request.
+	 */
+	$send_headers = ! ( function_exists( 'wp_is_cross_origin_isolated_request' ) && wp_is_cross_origin_isolated_request() );
+
 	ob_start(
-		function ( string $output, ?int $phase ) use ( $coep ): string {
+		function ( string $output, ?int $phase ) use ( $coep, $send_headers ): string {
 			// Only send the header when the buffer is not being cleaned.
 			if ( ( $phase & PHP_OUTPUT_HANDLER_CLEAN ) === 0 ) {
-				header( 'Cross-Origin-Opener-Policy: same-origin' );
-				header( "Cross-Origin-Embedder-Policy: $coep" );
+				if ( $send_headers ) {
+					header( 'Cross-Origin-Opener-Policy: same-origin' );
+					header( "Cross-Origin-Embedder-Policy: $coep" );
+				}
 
 				$output = add_crossorigin_attributes( $output );
 			}
