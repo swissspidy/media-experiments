@@ -1,8 +1,6 @@
 name: Dependabot auto-merge
-on:
-    pull_request:
-        types:
-            - opened
+
+on: pull_request
 
 permissions:
     contents: write
@@ -10,26 +8,22 @@ permissions:
 
 jobs:
     dependabot:
-        name: Auto-Merge
+        name: Auto-merge
         runs-on: ubuntu-latest
-
-        if: ${{ github.actor == 'dependabot[bot]' }}
+        if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'swissspidy' }}
         steps:
             - name: Dependabot metadata
               id: metadata
               uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
               with:
-                  github-token: ${{ secrets.WORKFLOWS_TOKEN }}
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Approve a PR
-              run: gh pr review --approve "$PR_URL"
+            # Uses a PAT so that the merge triggers follow-up workflows (e.g. the push to main).
+            - name: Approve and enable auto-merge for minor/patch updates and GitHub Actions
+              if: ${{ steps.metadata.outputs.update-type != 'version-update:semver-major' || steps.metadata.outputs.package-ecosystem == 'github_actions' }}
+              run: |
+                  gh pr review --approve "$PR_URL"
+                  gh pr merge --auto --squash "$PR_URL"
               env:
                   PR_URL: ${{ github.event.pull_request.html_url }}
-                  GITHUB_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
-
-            - name: Enable auto-merge for Dependabot PRs
-              if: ${{steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch'}}
-              run: gh pr merge --auto --squash "$PR_URL"
-              env:
-                  PR_URL: ${{ github.event.pull_request.html_url }}
-                  GITHUB_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
+                  GH_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
