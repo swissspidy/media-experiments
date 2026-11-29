@@ -24,8 +24,8 @@
 		"noFallthroughCasesInSwitch": true,
 		"verbatimModuleSyntax": true,
 		"moduleResolution": "bundler",
-		"esModuleInterop": false,
 		"resolveJsonModule": true,
+		"noUncheckedSideEffectImports": false,
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,
 		"forceConsistentCasingInFileNames": true,
@@ -37,7 +37,6 @@
 			"./node_modules/@types"
 		],
 		"types": [
-			"jest",
 			"node"
 		],
 		"skipLibCheck": true

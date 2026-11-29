@@ -49,6 +49,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   image_size: string,
  *   upload_request?: string,
  *   convert_format: bool,
+ *   mexp_sideload?: bool|string,
  *   _fields?: string|string[],
  * }
  */
@@ -91,6 +92,11 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 						'upload_request' => [
 							'description' => __( 'Upload request this file is for.', 'media-experiments' ),
 							'type'        => 'string',
+						],
+						'mexp_sideload'  => [
+							'description' => __( 'Whether the file is sideloaded by Media Experiments rather than by the client-side media pipeline in core.', 'media-experiments' ),
+							'type'        => 'boolean',
+							'default'     => false,
 						],
 					],
 				],
@@ -251,7 +257,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 			}
 		}
 
-		$context = ! empty( $request['context'] ) ? $request['context'] : 'view';
+		$context = is_string( $request['context'] ) && '' !== $request['context'] ? $request['context'] : 'view';
 		$data    = $this->add_additional_fields_to_object( $data, $request );
 		$data    = $this->filter_response_by_context( $data, $context );
 
@@ -289,7 +295,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 
 		// Copy over main fields from original. Metadata is handled in rest_after_insert_attachment_copy_metadata().
 		if ( isset( $request['meta']['mexp_original_id'] ) && ! empty( $request['meta']['mexp_original_id'] ) ) {
-			$original_id = $request['meta']['mexp_original_id'];
+			$original_id = absint( $request['meta']['mexp_original_id'] );
 
 			$original_attachment = get_post( $original_id );
 			if ( $original_attachment instanceof WP_Post ) {
@@ -549,7 +555,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 	 * @phpstan-param WP_REST_Request<Upload>|WP_REST_Request<Sideload> $request
 	 */
 	protected function get_upload_request_post( WP_REST_Request $request ): ?WP_Post {
-		if ( empty( $request['upload_request'] ) ) {
+		if ( empty( $request['upload_request'] ) || ! is_string( $request['upload_request'] ) ) {
 			return null;
 		}
 
@@ -670,6 +676,24 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 	 * @phpstan-param WP_REST_Request<Sideload> $request
 	 */
 	public function sideload_item( WP_REST_Request $request ) {
+		/*
+		 * This method overrides the one from core's client-side media pipeline (WordPress 7.1+),
+		 * which registers the same route when client-side media processing is enabled.
+		 * Core's pipeline (used e.g. by the Media Library in WordPress 7.2+) expects
+		 * sub-size data back and stores it via the /finalize endpoint, whereas this plugin
+		 * updates the attachment metadata directly. Only handle the plugin's own requests here.
+		 */
+		// Not sanitized when the request is matched against core's route arguments.
+		$is_mexp_sideload = rest_sanitize_boolean( $request->get_param( 'mexp_sideload' ) ?? false );
+
+		if (
+			! $is_mexp_sideload &&
+			function_exists( 'wp_is_client_side_media_processing_enabled' ) &&
+			wp_is_client_side_media_processing_enabled()
+		) {
+			return parent::sideload_item( $request );
+		}
+
 		$attachment_id = $request['id'];
 
 		if ( ! is_int( $attachment_id ) ) {

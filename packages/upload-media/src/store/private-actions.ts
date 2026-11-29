@@ -86,7 +86,7 @@ import type { cancelItem } from './actions';
 type WPDataRegistry = ReturnType< typeof createRegistry >;
 
 let dominantColorWorker:
-	| ReturnType< WorkerCreator< typeof import('./workers/dominant-color') > >
+	| ReturnType< WorkerCreator< typeof import( './workers/dominant-color' ) > >
 	| undefined;
 
 function getDominantColorWorker() {
@@ -106,7 +106,7 @@ function getDominantColorWorker() {
 }
 
 let blurhashWorker:
-	| ReturnType< WorkerCreator< typeof import('./workers/blurhash') > >
+	| ReturnType< WorkerCreator< typeof import( './workers/blurhash' ) > >
 	| undefined;
 
 function getBlurhashWorker() {
@@ -123,8 +123,7 @@ function getBlurhashWorker() {
 }
 
 let aiWorker:
-	| ReturnType< WorkerCreator< typeof import('@mexp/ai') > >
-	| undefined;
+	ReturnType< WorkerCreator< typeof import( '@mexp/ai' ) > > | undefined;
 
 function getAiWorker() {
 	if ( aiWorker !== undefined ) {
@@ -143,9 +142,9 @@ function getAiWorker() {
 // See https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob
 const isSafari = Boolean(
 	window?.navigator.userAgent &&
-		window.navigator.userAgent.includes( 'Safari' ) &&
-		! window.navigator.userAgent.includes( 'Chrome' ) &&
-		! window.navigator.userAgent.includes( 'Chromium' )
+	window.navigator.userAgent.includes( 'Safari' ) &&
+	! window.navigator.userAgent.includes( 'Chrome' ) &&
+	! window.navigator.userAgent.includes( 'Chromium' )
 );
 
 type ActionCreators = {
@@ -178,8 +177,8 @@ type ActionCreators = {
 	< T = Record< string, unknown > >( args: T ): void;
 };
 
-type AllSelectors = typeof import('./selectors') &
-	typeof import('./private-selectors');
+type AllSelectors = typeof import( './selectors' ) &
+	typeof import( './private-selectors' );
 type CurriedState< F > = F extends ( state: State, ...args: infer P ) => infer R
 	? ( ...args: P ) => R
 	: F;

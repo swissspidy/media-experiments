@@ -4,18 +4,27 @@ updates:
       directory: '/'
       schedule:
           interval: monthly
-      open-pull-requests-limit: 10
+      cooldown:
+          default-days: 7
       labels:
           - Dependencies
       groups:
           github-actions:
               patterns:
                   - '*'
+      ignore:
+          # v3 is an unreleased development branch without any release tags,
+          # and it changed how `build-script` is run. Stay on the v2 releases.
+          - dependency-name: 'preactjs/compressed-size-action'
+            versions:
+                - '>= 3'
 
     - package-ecosystem: npm
       directory: '/'
       schedule:
           interval: monthly
+      cooldown:
+          default-days: 7
       open-pull-requests-limit: 10
       labels:
           - Dependencies
@@ -26,24 +35,30 @@ updates:
           ffmpeg:
               patterns:
                   - '@ffmpeg/*'
+          react-compiler:
+              patterns:
+                  - 'babel-plugin-react-compiler'
           types:
               patterns:
                   - '@types/*'
           lint:
               patterns:
-                  - 'eslint'
+                  - 'eslint*'
+                  - '*eslint-plugin*'
+                  - 'prettier'
                   - 'oxlint'
-                  - 'eslint-plugin-*'
-          react-compiler:
+                  - 'globals'
+          testing:
               patterns:
-                  - 'babel-plugin-react-compiler'
-                  - 'eslint-plugin-react-compiler'
-
+                  - '@playwright/*'
+                  - 'vitest'
+                  - '@vitest/*'
+          # Everything else: one PR for all minor/patch updates.
+          npm-minor-patch:
+              update-types:
+                  - minor
+                  - patch
       ignore:
-          # ESLint v9 requires manual upgrade
-          - dependency-name: 'eslint'
-            versions:
-                - '>= 9'
           # See https://github.com/swissspidy/media-experiments/issues/175
           - dependency-name: '@ffmpeg/core'
             versions:
@@ -51,11 +66,29 @@ updates:
           - dependency-name: '@ffmpeg/ffmpeg'
             versions:
                 - '>= 0.12.0'
+          # TypeScript 7 (the native Go port) requires a manual upgrade,
+          # typescript-eslint does not support it yet.
+          - dependency-name: 'typescript'
+            versions:
+                - '>= 7'
 
     - package-ecosystem: composer
       directory: '/'
       schedule:
           interval: monthly
+      cooldown:
+          default-days: 7
       open-pull-requests-limit: 10
       labels:
           - Dependencies
+      groups:
+          phpstan:
+              patterns:
+                  - 'phpstan/*'
+                  - 'szepeviktor/phpstan-wordpress'
+                  - 'johnbillion/wp-compat'
+                  - 'swissspidy/phpstan-no-private'
+          composer-minor-patch:
+              update-types:
+                  - minor
+                  - patch

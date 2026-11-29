@@ -17,7 +17,7 @@ interface AudioTrack {
 }
 
 interface AudioTrackList {
-	[Symbol.iterator](): IterableIterator< AudioTrack >;
+	[ Symbol.iterator ](): IterableIterator< AudioTrack >;
 	length: number;
 }
 

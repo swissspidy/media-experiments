@@ -13,11 +13,10 @@ import { ToggleControl } from '@wordpress/components';
  */
 import './editor.css';
 
-interface BaseOptionProps
-	extends Pick<
-		ComponentProps< typeof ToggleControl >,
-		'help' | 'label' | 'onChange'
-	> {
+interface BaseOptionProps extends Pick<
+	ComponentProps< typeof ToggleControl >,
+	'help' | 'label' | 'onChange'
+> {
 	isChecked: boolean;
 	children?: ReactNode;
 }

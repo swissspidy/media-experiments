@@ -240,8 +240,8 @@ export async function videoHasAudio( src: string ) {
 	await seekVideo( video );
 	return Boolean(
 		video.mozHasAudio ||
-			Boolean( video.webkitAudioDecodedByteCount ) ||
-			( video.audioTracks ? video.audioTracks.length > 0 : false )
+		Boolean( video.webkitAudioDecodedByteCount ) ||
+		( video.audioTracks ? video.audioTracks.length > 0 : false )
 	);
 }
 

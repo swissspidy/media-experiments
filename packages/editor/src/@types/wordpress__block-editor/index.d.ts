@@ -16,8 +16,8 @@ declare module '@wordpress/block-editor' {
 	} & StoreDescriptor<
 		ReduxStoreConfig<
 			unknown,
-			typeof import('./store/actions'),
-			typeof import('./store/selectors')
+			typeof import( './store/actions' ),
+			typeof import( './store/selectors' )
 		>
 	>;
 

@@ -1,0 +1,118 @@
+.mexp-tabs__tablist {
+	display: flex;
+	align-items: stretch;
+	flex-direction: row;
+}
+
+.mexp-tabs__tablist[aria-orientation="vertical"] {
+	flex-direction: column;
+}
+
+.mexp-tabs__tab {
+	display: inline-flex;
+	align-items: center;
+	position: relative;
+	border-radius: 0;
+	height: calc(4px * 12);
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	cursor: pointer;
+
+	/*
+	 * Use padding to offset the [aria-selected="true"] border,
+	 * this benefits Windows High Contrast mode.
+	 */
+	padding: 3px calc(4px * 4);
+	margin-left: 0;
+	font-weight: 500;
+}
+
+.mexp-tabs__tab[aria-disabled="true"] {
+	cursor: default;
+	opacity: 0.3;
+}
+
+.mexp-tabs__tab:hover {
+	color: #3858e9;
+}
+
+.mexp-tabs__tab:focus:not(:disabled) {
+	position: relative;
+	box-shadow: none;
+	outline: none;
+}
+
+/* Tab indicator. */
+.mexp-tabs__tab::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	pointer-events: none;
+
+	/* Draw the indicator. */
+	background: #3858e9;
+	height: calc(0 * var(--wp-admin-border-width-focus));
+	border-radius: 0;
+
+	/* Animation. */
+	transition: all 0.1s linear;
+}
+
+/* Active. */
+.mexp-tabs__tab[aria-selected="true"]::after {
+	height: calc(1 * var(--wp-admin-border-width-focus));
+
+	/* Windows high contrast mode. */
+	outline: 2px solid transparent;
+	outline-offset: -1px;
+}
+
+/* Focus. */
+.mexp-tabs__tab::before {
+	content: "";
+	position: absolute;
+	top: calc(4px * 3);
+	right: calc(4px * 3);
+	bottom: calc(4px * 3);
+	left: calc(4px * 3);
+	pointer-events: none;
+
+	/* Draw the indicator. */
+	box-shadow: 0 0 0 0 transparent;
+	border-radius: 2px;
+
+	/* Animation. */
+	transition: all 0.1s linear;
+}
+
+.mexp-tabs__tab:focus-visible::before {
+	box-shadow: 0 0 0 var(--wp-admin-border-width-focus) #3858e9;
+
+	/* Windows high contrast mode. */
+	outline: 2px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mexp-tabs__tab::after,
+	.mexp-tabs__tab::before {
+		transition-duration: 0ms;
+	}
+}
+
+.mexp-tabs__tabpanel:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.mexp-tabs__tabpanel:focus-visible {
+	border-radius: 2px;
+	box-shadow: 0 0 0 var(--wp-admin-border-width-focus) #3858e9;
+
+	/* Windows high contrast mode. */
+	outline: 2px solid transparent;
+	outline-offset: 0;
+}

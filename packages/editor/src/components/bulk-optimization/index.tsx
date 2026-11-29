@@ -127,7 +127,7 @@ function Row(
 					{ props.filesize
 						? numberFormatter.format( props.filesize )
 						: /* translators: unknown file size */
-						  __( '? KB', 'media-experiments' ) }
+							__( '? KB', 'media-experiments' ) }
 				</Text>
 				<div className="mexp-bulk-optimization-row__action">
 					{ isUploading && ! props.isBulkUploading ? (

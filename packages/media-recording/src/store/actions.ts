@@ -28,7 +28,7 @@ import {
 	type VideoEffect,
 } from './types';
 
-type AllSelectors = typeof import('./selectors');
+type AllSelectors = typeof import( './selectors' );
 type CurriedState< F > = F extends ( state: State, ...args: infer P ) => infer R
 	? ( ...args: P ) => R
 	: F;
@@ -303,7 +303,7 @@ export function startRecording() {
 									undefined
 								) }.mp4`,
 								{ type: 'video/mp4' }
-						  )
+							)
 						: new File(
 								[ blob ],
 								`capture-${ dateI18n(
@@ -312,7 +312,7 @@ export function startRecording() {
 									undefined
 								) }.mp3`,
 								{ type: 'audio/mp3' }
-						  );
+							);
 
 					const url = createBlobURL( file );
 

@@ -1,6 +1,7 @@
 /**
  * External dependencies
  */
+import { describe, expect, it } from 'vitest';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { transform } from '@babel/core';
 

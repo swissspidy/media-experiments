@@ -65,7 +65,7 @@ function readFile( file: File ): Promise< Uint8Array > {
 						new Error(
 							`Could not read file (Code: ${ event.target.error.code })`
 						)
-				  )
+					)
 				: reject( new Error( 'Could not read file' ) )
 		);
 		reader.readAsArrayBuffer( file );

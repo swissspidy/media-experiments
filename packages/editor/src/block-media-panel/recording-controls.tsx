@@ -187,11 +187,11 @@ function ToolbarControls( { onInsert }: ToolbarControlsProps ) {
 								? __(
 										'Disable background blur',
 										'media-experiments'
-								  )
+									)
 								: __(
 										'Enable background blur',
 										'media-experiments'
-								  )
+									)
 						}
 						extraProps={ {
 							disabled: ! isReady,
@@ -227,11 +227,11 @@ function ToolbarControls( { onInsert }: ToolbarControlsProps ) {
 									? __(
 											'Start recording',
 											'media-experiments'
-									  )
+										)
 									: __(
 											'Stop recording',
 											'media-experiments'
-									  )
+										)
 							}
 						/>
 
@@ -263,11 +263,11 @@ function ToolbarControls( { onInsert }: ToolbarControlsProps ) {
 									? __(
 											'Pause recording',
 											'media-experiments'
-									  )
+										)
 									: __(
 											'Resume recording',
 											'media-experiments'
-									  )
+										)
 							}
 						/>
 					</>

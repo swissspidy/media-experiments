@@ -1,4 +1,9 @@
 /**
+ * External dependencies
+ */
+import { describe, expect, it, vi } from 'vitest';
+
+/**
  * Internal dependencies
  */
 import reducer from '../reducer';
@@ -18,8 +23,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -67,8 +72,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -119,8 +124,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -165,8 +170,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -215,8 +220,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -265,8 +270,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -314,8 +319,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [
@@ -382,8 +387,8 @@ describe( 'reducer', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 				queue: [

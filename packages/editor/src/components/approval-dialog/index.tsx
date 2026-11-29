@@ -111,7 +111,7 @@ export function ApprovalDialog( { id }: ApprovalDialogProps ) {
 									'media-experiments'
 								),
 								diffFormatter.format( comparison.sizeDiff )
-						  )
+							)
 						: sprintf(
 								/* translators: %s: file size increase in percent. */
 								__(
@@ -119,7 +119,7 @@ export function ApprovalDialog( { id }: ApprovalDialogProps ) {
 									'media-experiments'
 								),
 								diffFormatter.format( comparison.sizeDiff )
-						  ),
+							),
 					{
 						b: <b />,
 					}
