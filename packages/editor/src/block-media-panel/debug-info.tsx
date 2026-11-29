@@ -157,11 +157,11 @@ export function DebugInfo( { id }: DebugInfoProps ) {
 								? __(
 										'<b>Has transparency:</b> yes',
 										'media-experiments'
-								  )
+									)
 								: __(
 										'<b>Has transparency:</b> no',
 										'media-experiments'
-								  ),
+									),
 							{
 								b: <b />,
 							}

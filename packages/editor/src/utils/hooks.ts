@@ -53,12 +53,14 @@ const EMPTY_OBJECT = {} as Record< MediaSourceTerm, number >;
 
 export function useMediaSourceTerms() {
 	return useSelect( ( select ) => {
-		const siteData = select( coreStore ).getEntityRecord<
-			// @ts-ignore
-			RestBaseRecord | undefined
-		>( 'root', '__unstableBase', undefined, {
-			_fields: [ 'media_source_terms' ],
-		} );
+		const siteData = select( coreStore ).getEntityRecord(
+			'root',
+			'__unstableBase',
+			undefined,
+			{
+				_fields: [ 'media_source_terms' ],
+			}
+		) as RestBaseRecord | undefined;
 
 		if ( ! siteData ) {
 			return EMPTY_OBJECT;
@@ -92,11 +94,11 @@ function useAttachmentsWithEntityRecords(
 					attachment.id
 						? ( select(
 								coreStore
-						  ).__experimentalGetEntityRecordNoResolver(
+							).__experimentalGetEntityRecordNoResolver(
 								'postType',
 								'attachment',
 								attachment.id
-						  ) as RestAttachment | undefined )
+							) as RestAttachment | undefined )
 						: undefined
 				)
 				.filter( ( attachment ) => attachment !== undefined );
@@ -205,7 +207,7 @@ export function useBlockAttachments( clientIds?: string | string[] ) {
 					'root',
 					'site',
 					SITE_RECORD_ID
-			  ) as Settings )
+				) as Settings )
 			: undefined;
 		return canUserEdit ? siteSettings?.site_logo : undefined;
 	}, [] );

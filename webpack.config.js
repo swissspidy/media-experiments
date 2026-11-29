@@ -135,18 +135,12 @@ module.exports = {
 								babelrc: false,
 								configFile: false,
 								presets: [
-									require.resolve(
-										'@wordpress/babel-preset-default'
-									),
+									require.resolve( '@wordpress/babel-preset-default' ),
 								],
 								plugins: [
-									require.resolve(
-										'@shopify/web-worker/babel'
-									),
+									require.resolve( '@shopify/web-worker/babel' ),
 									hasReactFastRefresh &&
-										require.resolve(
-											'react-refresh/babel'
-										),
+										require.resolve( 'react-refresh/babel' ),
 									require.resolve( '@mexp/log/babel-plugin' ),
 								].filter( Boolean ),
 							} ),

@@ -66,21 +66,19 @@ export function uploadMedia( {
 		try {
 			validateMimeType( mediaFile, allowedTypes );
 		} catch ( error: unknown ) {
-			if (
-				! (
-					mediaFile.type.startsWith( 'image/' ) &&
-					! [
-						'image/png',
-						'image/gif',
-						'image/jpeg',
-						'image/webp',
-						'image/avif',
-						'image/heic',
-						'image/heif',
-					].includes( mediaFile.type ) &&
-					convertUnsafe
-				)
-			) {
+			if ( ! (
+				mediaFile.type.startsWith( 'image/' ) &&
+				! [
+					'image/png',
+					'image/gif',
+					'image/jpeg',
+					'image/webp',
+					'image/avif',
+					'image/heic',
+					'image/heif',
+				].includes( mediaFile.type ) &&
+				convertUnsafe
+			) ) {
 				onError( error as Error );
 				continue;
 			}

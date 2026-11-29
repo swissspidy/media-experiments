@@ -233,8 +233,7 @@ export interface ImageSizeCrop {
 	width: number;
 	height: number;
 	crop?:
-		| boolean
-		| [ 'left' | 'center' | 'right', 'top' | 'center' | 'bottom' ];
+		boolean | [ 'left' | 'center' | 'right', 'top' | 'center' | 'bottom' ];
 }
 
 export type ImageLibrary = 'browser' | 'vips';

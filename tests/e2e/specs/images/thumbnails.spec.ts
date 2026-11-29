@@ -125,12 +125,11 @@ test.describe( 'Images', () => {
 				);
 
 				// See https://github.com/swissspidy/media-experiments/issues/321.
-				await page.waitForFunction(
-					() =>
-						window.wp.data
-							.select( 'core/block-editor' )
-							.getSelectedBlock()
-							?.attributes?.url.includes( '-1024x683' )
+				await page.waitForFunction( () =>
+					window.wp.data
+						.select( 'core/block-editor' )
+						.getSelectedBlock()
+						?.attributes?.url.includes( '-1024x683' )
 				);
 
 				const imageId = await page.evaluate(

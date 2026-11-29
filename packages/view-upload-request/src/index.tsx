@@ -34,12 +34,14 @@ const siteDataFields: Array< keyof RestBaseRecord > = [
 ];
 
 function fetchBaseRecord() {
-	return select( coreStore ).getEntityRecord<
-		// @ts-ignore
-		RestBaseRecord | undefined
-	>( 'root', '__unstableBase', undefined, {
-		_fields: siteDataFields,
-	} );
+	return select( coreStore ).getEntityRecord(
+		'root',
+		'__unstableBase',
+		undefined,
+		{
+			_fields: siteDataFields,
+		}
+	) as RestBaseRecord | undefined;
 }
 
 // Initial fetch triggers state update in subscribe() block below.

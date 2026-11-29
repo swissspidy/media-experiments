@@ -17,6 +17,7 @@ import { TabsContext } from './context';
 import { Tab } from './tab';
 import { TabList } from './tablist';
 import { TabPanel } from './tabpanel';
+import './editor.css';
 
 export function Tabs( {
 	selectOnMove = true,

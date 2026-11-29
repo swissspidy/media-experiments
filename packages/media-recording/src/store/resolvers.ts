@@ -9,7 +9,7 @@ import type { Results } from '@mediapipe/selfie_segmentation';
 import { BACKGROUND_BLUR_PX } from './constants';
 import { type State, Type } from './types';
 
-type AllSelectors = typeof import('./selectors');
+type AllSelectors = typeof import( './selectors' );
 type CurriedState< F > = F extends ( state: State, ...args: infer P ) => infer R
 	? ( ...args: P ) => R
 	: F;

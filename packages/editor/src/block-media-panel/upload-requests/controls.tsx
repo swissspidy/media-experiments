@@ -105,14 +105,12 @@ export function UploadRequestControls( props: UploadRequestControlsProps ) {
 				},
 			] );
 
-			const attachments: RestAttachment[] | null = getEntityRecords(
-				'postType',
-				'attachment',
-				{
-					upload_request: uploadRequestSlug,
-					context: 'edit',
-				}
-			);
+			// The REST response includes the plugin's additional fields,
+			// which core-data's typed attachment entity does not know about.
+			const attachments = getEntityRecords( 'postType', 'attachment', {
+				upload_request: uploadRequestSlug,
+				context: 'edit',
+			} ) as unknown as RestAttachment[] | null;
 
 			if ( attachments && attachments.length > 0 ) {
 				props.onInsert( attachments.map( transformAttachment ) );

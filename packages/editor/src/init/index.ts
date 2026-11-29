@@ -77,12 +77,14 @@ const siteDataFields: Array< keyof RestBaseRecord > = [
 
 // Initialize default settings as soon as base data is available.
 const unsubscribeCoreStore = subscribe( () => {
-	const siteData = select( coreStore ).getEntityRecord<
-		// @ts-ignore
-		RestBaseRecord | undefined
-	>( 'root', '__unstableBase', undefined, {
-		_fields: siteDataFields,
-	} );
+	const siteData = select( coreStore ).getEntityRecord(
+		'root',
+		'__unstableBase',
+		undefined,
+		{
+			_fields: siteDataFields,
+		}
+	) as RestBaseRecord | undefined;
 
 	if ( ! siteData ) {
 		return;
