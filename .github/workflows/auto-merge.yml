@@ -42,7 +42,9 @@ jobs:
         steps:
             - name: Disable auto-merge
               run: |
-                  if [ -n "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest // empty')" ]; then
+                  # Assign first so a failing gh call fails the step (bash -e) instead of being ignored.
+                  auto_merge="$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest // empty')"
+                  if [ -n "$auto_merge" ]; then
                       gh pr merge --disable-auto "$PR_URL"
                   fi
               env:
