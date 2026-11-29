@@ -1,7 +1,9 @@
 /**
  * External dependencies
  */
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import globals from 'globals';
 import oxlint from 'eslint-plugin-oxlint';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -152,4 +154,31 @@ export default [
 		...config,
 		files: [ 'tests/js/**/*.js', 'packages/*/src/**/test/**/*.[jt]s?(x)' ],
 	} ) ),
+	/*
+	 * Unit tests run with the root's Vitest, so allow it (and other root
+	 * dev dependencies) next to the package's own dependencies.
+	 */
+	...readdirSync( new URL( './packages', import.meta.url ) ).map(
+		( pkg ) => ( {
+			files: [ `packages/${ pkg }/src/**/test/**/*.[jt]s?(x)` ],
+			rules: {
+				'import/no-extraneous-dependencies': [
+					'error',
+					{
+						peerDependencies: true,
+						includeTypes: true,
+						packageDir: [
+							fileURLToPath( new URL( '.', import.meta.url ) ),
+							fileURLToPath(
+								new URL(
+									`./packages/${ pkg }`,
+									import.meta.url
+								)
+							),
+						],
+					},
+				],
+			},
+		} )
+	),
 ];

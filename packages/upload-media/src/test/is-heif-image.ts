@@ -1,6 +1,7 @@
 /**
  * External dependencies
  */
+import { describe, expect, it } from 'vitest';
 import { openAsBlob } from 'node:fs';
 import { resolve } from 'node:path';
 
