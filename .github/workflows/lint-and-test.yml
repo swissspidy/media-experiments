@@ -67,8 +67,10 @@ jobs:
               # v3 is an unreleased development branch (no v3 tag exists yet)
               # that GitHub resolves by branch name and dropped the implicit
               # `npm run` prefix for build-script, breaking this build-script
-              # value. v2 is the latest actual release line.
-              uses: preactjs/compressed-size-action@v3
+              # value. v2 is the latest actual release line. Pinned to the
+              # 2.10.0 commit so Dependabot doesn't move it to the v3 branch
+              # again (see the ignore entry in dependabot.yml).
+              uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # 2.10.0
               with:
                   pattern: 'build/*.{js,css,wasm}'
                   strip-hash: "\\.(\\w{8})\\.wasm$"

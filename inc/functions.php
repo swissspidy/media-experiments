@@ -1061,11 +1061,11 @@ function rest_after_insert_attachment_insert_additional_metadata( WP_Post $attac
 			return $metadata;
 		}
 
-		if ( isset( $request['mexp_blurhash'] ) ) {
+		if ( isset( $request['mexp_blurhash'] ) && is_string( $request['mexp_blurhash'] ) ) {
 			$metadata['blurhash'] = sanitize_text_field( $request['mexp_blurhash'] );
 		}
 
-		if ( isset( $request['mexp_dominant_color'] ) ) {
+		if ( isset( $request['mexp_dominant_color'] ) && is_string( $request['mexp_dominant_color'] ) ) {
 			$metadata['dominant_color'] = sanitize_text_field( $request['mexp_dominant_color'] );
 		}
 
@@ -1109,12 +1109,12 @@ function filter_attachment_post_type_args( array $args, string $post_type ): arr
  * to a solid background color.
  *
  * @param string $content        The image tag markup.
- * @param string $context        The context of the image.
+ * @param string $_context       The context of the image. Unused.
  * @param int    $attachment_id  The attachment ID.
  *
  * @return string The filtered image tag.
  */
-function filter_wp_content_img_tag_add_placeholders( string $content, string $context, int $attachment_id ): string {
+function filter_wp_content_img_tag_add_placeholders( string $content, string $_context, int $attachment_id ): string {
 	$processor = new \WP_HTML_Tag_Processor( $content );
 	if ( ! $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
 		return $content;

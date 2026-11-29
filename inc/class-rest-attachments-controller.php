@@ -251,7 +251,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 			}
 		}
 
-		$context = ! empty( $request['context'] ) ? $request['context'] : 'view';
+		$context = is_string( $request['context'] ) && '' !== $request['context'] ? $request['context'] : 'view';
 		$data    = $this->add_additional_fields_to_object( $data, $request );
 		$data    = $this->filter_response_by_context( $data, $context );
 
@@ -289,7 +289,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 
 		// Copy over main fields from original. Metadata is handled in rest_after_insert_attachment_copy_metadata().
 		if ( isset( $request['meta']['mexp_original_id'] ) && ! empty( $request['meta']['mexp_original_id'] ) ) {
-			$original_id = $request['meta']['mexp_original_id'];
+			$original_id = absint( $request['meta']['mexp_original_id'] );
 
 			$original_attachment = get_post( $original_id );
 			if ( $original_attachment instanceof WP_Post ) {
@@ -549,7 +549,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 	 * @phpstan-param WP_REST_Request<Upload>|WP_REST_Request<Sideload> $request
 	 */
 	protected function get_upload_request_post( WP_REST_Request $request ): ?WP_Post {
-		if ( empty( $request['upload_request'] ) ) {
+		if ( empty( $request['upload_request'] ) || ! is_string( $request['upload_request'] ) ) {
 			return null;
 		}
 
