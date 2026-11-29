@@ -15,7 +15,7 @@ describe( 'isAnimatedGif', () => {
 		const buffer = readFileSync(
 			join( __dirname, '/fixtures/nyancat.gif' )
 		);
-		const arrayBuffer = buffer.slice(
+		const arrayBuffer = buffer.buffer.slice(
 			buffer.byteOffset,
 			buffer.byteOffset + buffer.byteLength
 		);
@@ -27,7 +27,7 @@ describe( 'isAnimatedGif', () => {
 
 	it( 'should not detect non-animated GIF', () => {
 		const buffer = readFileSync( join( __dirname, '/fixtures/still.gif' ) );
-		const arrayBuffer = buffer.slice(
+		const arrayBuffer = buffer.buffer.slice(
 			buffer.byteOffset,
 			buffer.byteOffset + buffer.byteLength
 		);
