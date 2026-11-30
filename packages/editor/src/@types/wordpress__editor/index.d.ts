@@ -8,13 +8,15 @@ declare module '@wordpress/editor' {
 	} & StoreDescriptor<
 		ReduxStoreConfig<
 			unknown,
-			typeof import('./store/actions'),
-			typeof import('./store/selectors')
+			typeof import( './store/actions' ),
+			typeof import( './store/selectors' )
 		>
 	>;
 
-	interface PluginMoreMenuItemProps
-		extends Omit< ComponentProps< typeof MenuItem >, 'href' > {
+	interface PluginMoreMenuItemProps extends Omit<
+		ComponentProps< typeof MenuItem >,
+		'href'
+	> {
 		children: ReactNode;
 		/**
 		 * When `href` is provided then the menu item is represented as an anchor rather than

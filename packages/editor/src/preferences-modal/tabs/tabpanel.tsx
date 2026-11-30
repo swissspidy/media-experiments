@@ -2,6 +2,7 @@
  * External dependencies
  */
 
+import * as Ariakit from '@ariakit/react';
 import { useStoreState } from '@ariakit/react';
 
 /**
@@ -13,7 +14,6 @@ import { forwardRef } from '@wordpress/element';
  * Internal dependencies
  */
 import type { TabPanelProps } from './types';
-import { TabPanel as StyledTabPanel } from './styles';
 
 import warning from '@wordpress/warning';
 import { useTabsContext } from './context';
@@ -23,7 +23,7 @@ export const TabPanel = forwardRef<
 	HTMLDivElement,
 	Omit< WordPressComponentProps< TabPanelProps, 'div', false >, 'id' >
 >( function TabPanel(
-	{ children, tabId, focusable = true, ...otherProps },
+	{ children, tabId, focusable = true, className, ...otherProps },
 	ref
 ) {
 	const context = useTabsContext();
@@ -36,8 +36,11 @@ export const TabPanel = forwardRef<
 	const instancedTabId = `${ instanceId }-${ tabId }`;
 
 	return (
-		<StyledTabPanel
+		<Ariakit.TabPanel
 			ref={ ref }
+			className={ [ 'mexp-tabs__tabpanel', className ]
+				.filter( Boolean )
+				.join( ' ' ) }
 			store={ store }
 			// For TabPanel, the id passed here is the id attribute of the DOM
 			// element.
@@ -48,6 +51,6 @@ export const TabPanel = forwardRef<
 			{ ...otherProps }
 		>
 			{ selectedId === instancedTabId && children }
-		</StyledTabPanel>
+		</Ariakit.TabPanel>
 	);
 } );

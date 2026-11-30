@@ -341,6 +341,61 @@ class Test_REST_Attachments_Controller extends WP_Test_REST_Post_Type_Controller
 		$this->assertSame( 'canola.jpg', $data['media_details']['sizes']['medium']['file'] );
 	}
 
+	/**
+	 * @covers ::sideload_item
+	 */
+	public function test_sideload_item_defers_to_core_client_side_media_pipeline() {
+		if ( ! method_exists( \WP_REST_Attachments_Controller::class, 'finalize_item' ) ) {
+			$this->markTestSkipped( 'Requires the client-side media pipeline from WordPress 7.2+.' );
+		}
+
+		add_filter( 'wp_client_side_media_processing_enabled', '__return_true' );
+
+		// Re-create the server so that core registers its sideload and finalize routes.
+		$GLOBALS['wp_rest_server'] = null; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+		wp_set_current_user( self::$admin_id );
+
+		$request = new WP_REST_Request( 'POST', '/wp/v2/media' );
+		$request->set_header( 'Content-Type', 'image/jpeg' );
+		$request->set_header( 'Content-Disposition', 'attachment; filename=canola.jpg' );
+		$request->set_param( 'generate_sub_sizes', false );
+		$request->set_body( file_get_contents( self::$image_file ) );
+		$response = rest_get_server()->dispatch( $request );
+
+		$this->assertSame( 201, $response->get_status() );
+
+		$attachment_id = $response->get_data()['id'];
+
+		// Core's pipeline: returns sub-size data, metadata is only written on finalize.
+		$request = new WP_REST_Request( 'POST', "/wp/v2/media/$attachment_id/sideload" );
+		$request->set_header( 'Content-Type', 'image/jpeg' );
+		$request->set_header( 'Content-Disposition', 'attachment; filename=canola-core.jpg' );
+		$request->set_param( 'image_size', 'large' );
+		$request->set_body( file_get_contents( self::$image_file_2 ) );
+		$response = rest_get_server()->dispatch( $request );
+		$data     = $response->get_data();
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'large', $data['image_size'] );
+		$this->assertArrayNotHasKey( 'media_type', $data );
+
+		// The plugin's own sideloads keep updating the metadata directly.
+		$request = new WP_REST_Request( 'POST', "/wp/v2/media/$attachment_id/sideload" );
+		$request->set_header( 'Content-Type', 'image/jpeg' );
+		$request->set_header( 'Content-Disposition', 'attachment; filename=canola-mexp.jpg' );
+		$request->set_param( 'image_size', 'large' );
+		$request->set_param( 'mexp_sideload', true );
+		$request->set_body( file_get_contents( self::$image_file_2 ) );
+		$response = rest_get_server()->dispatch( $request );
+		$data     = $response->get_data();
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'image', $data['media_type'] );
+		$this->assertArrayHasKey( 'large', $data['media_details']['sizes'] );
+		$this->assertSame( 'canola-mexp.jpg', $data['media_details']['sizes']['large']['file'] );
+	}
+
 
 	/**
 	 * @covers ::sideload_item

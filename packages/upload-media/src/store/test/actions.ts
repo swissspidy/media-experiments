@@ -1,4 +1,9 @@
 /**
+ * External dependencies
+ */
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+
+/**
  * WordPress dependencies
  */
 import { createRegistry } from '@wordpress/data';
@@ -13,25 +18,27 @@ import { vipsTerminateWorker } from '../utils/vips';
 
 type WPDataRegistry = ReturnType< typeof createRegistry >;
 
-jest.mock( '@wordpress/blob', () => ( {
+vi.mock( '@wordpress/blob', () => ( {
 	__esModule: true,
-	createBlobURL: jest.fn( () => 'blob:foo' ),
-	isBlobURL: jest.fn( ( str: string ) => str.startsWith( 'blob:' ) ),
-	revokeBlobURL: jest.fn(),
+	createBlobURL: vi.fn( () => 'blob:foo' ),
+	isBlobURL: vi.fn( ( str: string ) => str.startsWith( 'blob:' ) ),
+	revokeBlobURL: vi.fn(),
 } ) );
 
-const mockImageFromPdf = new File( [], 'example.jpg', {
-	lastModified: 1234567891,
-	type: 'image/jpeg',
-} );
-
-jest.mock( '@mexp/pdf', () => ( {
-	getImageFromPdf: jest.fn( () => mockImageFromPdf ),
+const { mockImageFromPdf } = vi.hoisted( () => ( {
+	mockImageFromPdf: new File( [], 'example.jpg', {
+		lastModified: 1234567891,
+		type: 'image/jpeg',
+	} ),
 } ) );
 
-jest.mock( '../utils/vips', () => ( {
-	vipsCancelOperations: jest.fn( () => true ),
-	vipsTerminateWorker: jest.fn( () => undefined ),
+vi.mock( '@mexp/pdf', () => ( {
+	getImageFromPdf: vi.fn( () => mockImageFromPdf ),
+} ) );
+
+vi.mock( '../utils/vips', () => ( {
+	vipsCancelOperations: vi.fn( () => true ),
+	vipsTerminateWorker: vi.fn( () => undefined ),
 } ) );
 
 function createRegistryWithStores() {
@@ -131,9 +138,7 @@ describe( 'actions', () => {
 			expect( registry.select( uploadStore ).getItems() ).toHaveLength(
 				1
 			);
-			expect(
-				registry.select( uploadStore ).getItems()[ 0 ]
-			).toStrictEqual(
+			expect( registry.select( uploadStore ).getItems()[ 0 ] ).toEqual(
 				expect.objectContaining( {
 					id: expect.any( String ),
 					sourceUrl: 'https://example.com/example.jpg',
@@ -294,7 +299,7 @@ describe( 'actions', () => {
 
 	describe( 'rejectApproval', () => {
 		it( 'should cancel upload by attachment ID', async () => {
-			const onError = jest.fn();
+			const onError = vi.fn();
 			registry.dispatch( uploadStore ).addItem( {
 				file: jpegFile,
 				sourceAttachmentId: 1234,
@@ -333,7 +338,7 @@ describe( 'actions', () => {
 
 	describe( 'removeItem', () => {
 		beforeEach( () => {
-			( vipsTerminateWorker as jest.Mock ).mockClear();
+			( vipsTerminateWorker as Mock ).mockClear();
 		} );
 
 		it( 'terminates the vips worker once the queue is fully empty', async () => {

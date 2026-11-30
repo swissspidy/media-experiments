@@ -73,8 +73,9 @@ export const test = base.extend< E2EFixture, {} >( {
 			} );
 			page.on( 'requestfailed', ( request ) => {
 				console.log(
-					`[webkit requestfailed] ${ request.url() } ${ request.failure()
-						?.errorText }`
+					`[webkit requestfailed] ${ request.url() } ${
+						request.failure()?.errorText
+					}`
 				);
 			} );
 		}

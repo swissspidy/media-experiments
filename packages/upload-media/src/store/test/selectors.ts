@@ -1,4 +1,9 @@
 /**
+ * External dependencies
+ */
+import { describe, expect, it, vi } from 'vitest';
+
+/**
  * Internal dependencies
  */
 import {
@@ -19,8 +24,8 @@ describe( 'selectors', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 			};
@@ -50,8 +55,8 @@ describe( 'selectors', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 			};
@@ -82,8 +87,8 @@ describe( 'selectors', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 			};
@@ -122,8 +127,8 @@ describe( 'selectors', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 			};
@@ -167,8 +172,8 @@ describe( 'selectors', () => {
 				pendingApproval: undefined,
 				blobUrls: {},
 				settings: {
-					mediaUpload: jest.fn(),
-					mediaSideload: jest.fn(),
+					mediaUpload: vi.fn(),
+					mediaSideload: vi.fn(),
 					imageSizes: {},
 				},
 			};

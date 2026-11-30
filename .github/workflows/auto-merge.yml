@@ -1,8 +1,6 @@
 name: Dependabot auto-merge
-on:
-    pull_request:
-        types:
-            - opened
+
+on: pull_request
 
 permissions:
     contents: write
@@ -10,26 +8,45 @@ permissions:
 
 jobs:
     dependabot:
-        name: Auto-Merge
+        name: Auto-merge
         runs-on: ubuntu-latest
-
-        if: ${{ github.actor == 'dependabot[bot]' }}
+        if: ${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'swissspidy' }}
         steps:
             - name: Dependabot metadata
               id: metadata
               uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
               with:
-                  github-token: ${{ secrets.WORKFLOWS_TOKEN }}
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Approve a PR
-              run: gh pr review --approve "$PR_URL"
+            # Uses a PAT so that the merge triggers follow-up workflows (e.g. the push to main).
+            - name: Approve and enable auto-merge for minor/patch updates and GitHub Actions
+              if: ${{ steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.package-ecosystem == 'github_actions' }}
+              # Bind both actions to the commit that triggered this run, so a run that
+              # finishes late can't approve or merge a newer, human-pushed revision.
+              run: |
+                  gh api --method POST "repos/$REPO/pulls/$PR_NUMBER/reviews" -f event=APPROVE -f commit_id="$HEAD_SHA"
+                  gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
               env:
                   PR_URL: ${{ github.event.pull_request.html_url }}
-                  GITHUB_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                  REPO: ${{ github.repository }}
+                  GH_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
 
-            - name: Enable auto-merge for Dependabot PRs
-              if: ${{steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch'}}
-              run: gh pr merge --auto --squash "$PR_URL"
+    # If anyone other than Dependabot pushes to a Dependabot PR, turn off any
+    # auto-merge that an earlier run enabled, so the human change gets a review.
+    disable-auto-merge:
+        name: Disable auto-merge after a non-Dependabot push
+        runs-on: ubuntu-latest
+        if: ${{ github.event.action == 'synchronize' && github.actor != 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'swissspidy' }}
+        steps:
+            - name: Disable auto-merge
+              run: |
+                  # Assign first so a failing gh call fails the step (bash -e) instead of being ignored.
+                  auto_merge="$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest // empty')"
+                  if [ -n "$auto_merge" ]; then
+                      gh pr merge --disable-auto "$PR_URL"
+                  fi
               env:
                   PR_URL: ${{ github.event.pull_request.html_url }}
-                  GITHUB_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}
+                  GH_TOKEN: ${{ secrets.WORKFLOWS_TOKEN }}

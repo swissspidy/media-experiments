@@ -111,12 +111,22 @@ function start_cross_origin_isolation_output_buffer(): void {
 
 	$coep = $is_safari ? 'require-corp' : 'credentialless';
 
+	/*
+	 * WordPress 7.2+ isolates the editor itself by sending a Document-Isolation-Policy
+	 * header on supported browsers (Chromium 137+). Sending COOP/COEP on top of that
+	 * is redundant and needlessly breaks cross-origin popups, so only send them
+	 * when core has not already isolated the request.
+	 */
+	$send_headers = ! ( function_exists( 'wp_is_cross_origin_isolated_request' ) && wp_is_cross_origin_isolated_request() );
+
 	ob_start(
-		function ( string $output, ?int $phase ) use ( $coep ): string {
+		function ( string $output, ?int $phase ) use ( $coep, $send_headers ): string {
 			// Only send the header when the buffer is not being cleaned.
 			if ( ( $phase & PHP_OUTPUT_HANDLER_CLEAN ) === 0 ) {
-				header( 'Cross-Origin-Opener-Policy: same-origin' );
-				header( "Cross-Origin-Embedder-Policy: $coep" );
+				if ( $send_headers ) {
+					header( 'Cross-Origin-Opener-Policy: same-origin' );
+					header( "Cross-Origin-Embedder-Policy: $coep" );
+				}
 
 				$output = add_crossorigin_attributes( $output );
 			}
@@ -496,15 +506,18 @@ function enqueue_block_assets(): void {
  * Returns a list of all available image sizes.
  *
  * @return array Existing image sizes.
- * @phpstan-return array<string, array<string,string|int>>
+ * @phpstan-return array<string, array{
+ *     width: non-negative-int,
+ *     height: non-negative-int,
+ *     crop: array{'left'|'center'|'right', 'top'|'center'|'bottom'}|bool,
+ *     name: string,
+ * }>
  */
 function get_all_image_sizes(): array {
 	$sizes = wp_get_registered_image_subsizes();
 
 	foreach ( $sizes as $name => &$size ) {
-		$size['height'] = (int) $size['height'];
-		$size['width']  = (int) $size['width'];
-		$size['name']   = $name;
+		$size['name'] = $name;
 	}
 	unset( $size );
 
@@ -648,7 +661,6 @@ function filter_rest_index( WP_REST_Response $response ): WP_REST_Response {
 		]
 	);
 
-	// @phpstan-ignore argument.type (stubs don't narrow get_terms() by 'fields')
 	$media_source_terms = ! is_wp_error( $media_source_terms ) ? array_flip( $media_source_terms ) : [];
 
 	/** This filter is documented in wp-includes/class-wp-image-editor-imagick.php */
@@ -996,11 +1008,11 @@ function rest_after_insert_attachment_insert_additional_metadata( WP_Post $attac
 			return $metadata;
 		}
 
-		if ( isset( $request['mexp_blurhash'] ) ) {
+		if ( isset( $request['mexp_blurhash'] ) && is_string( $request['mexp_blurhash'] ) ) {
 			$metadata['blurhash'] = sanitize_text_field( $request['mexp_blurhash'] );
 		}
 
-		if ( isset( $request['mexp_dominant_color'] ) ) {
+		if ( isset( $request['mexp_dominant_color'] ) && is_string( $request['mexp_dominant_color'] ) ) {
 			$metadata['dominant_color'] = sanitize_text_field( $request['mexp_dominant_color'] );
 		}
 
@@ -1044,12 +1056,12 @@ function filter_attachment_post_type_args( array $args, string $post_type ): arr
  * to a solid background color.
  *
  * @param string $content        The image tag markup.
- * @param string $context        The context of the image.
+ * @param string $_context       The context of the image. Unused.
  * @param int    $attachment_id  The attachment ID.
  *
  * @return string The filtered image tag.
  */
-function filter_wp_content_img_tag_add_placeholders( string $content, string $context, int $attachment_id ): string {
+function filter_wp_content_img_tag_add_placeholders( string $content, string $_context, int $attachment_id ): string {
 	$processor = new \WP_HTML_Tag_Processor( $content );
 	if ( ! $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
 		return $content;

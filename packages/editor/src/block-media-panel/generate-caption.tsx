@@ -21,8 +21,7 @@ import { PREFERENCES_NAME } from '../constants';
 import { ReactComponent as PhotoSpark } from '../icons/photo-spark.svg';
 
 let aiWorker:
-	| ReturnType< WorkerCreator< typeof import('@mexp/ai') > >
-	| undefined;
+	ReturnType< WorkerCreator< typeof import( '@mexp/ai' ) > > | undefined;
 
 function getAiWorker() {
 	if ( aiWorker !== undefined ) {

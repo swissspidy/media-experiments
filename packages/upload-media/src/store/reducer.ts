@@ -82,14 +82,13 @@ function reducer(
 		case Type.Cancel:
 			return {
 				...state,
-				queue: state.queue.map(
-					( item ): QueueItem =>
-						item.id === action.id
-							? {
-									...item,
-									error: action.error,
-							  }
-							: item
+				queue: state.queue.map( ( item ): QueueItem =>
+					item.id === action.id
+						? {
+								...item,
+								error: action.error,
+							}
+						: item
 				),
 				pendingApproval:
 					state.pendingApproval !== action.id
@@ -99,7 +98,7 @@ function reducer(
 									item.status ===
 										ItemStatus.PendingApproval &&
 									item.id !== action.id
-						  )?.id || undefined,
+							)?.id || undefined,
 			};
 
 		case Type.Remove:
@@ -111,42 +110,39 @@ function reducer(
 		case Type.PauseItem:
 			return {
 				...state,
-				queue: state.queue.map(
-					( item ): QueueItem =>
-						item.id === action.id
-							? {
-									...item,
-									status: ItemStatus.Paused,
-							  }
-							: item
+				queue: state.queue.map( ( item ): QueueItem =>
+					item.id === action.id
+						? {
+								...item,
+								status: ItemStatus.Paused,
+							}
+						: item
 				),
 			};
 
 		case Type.ResumeItem:
 			return {
 				...state,
-				queue: state.queue.map(
-					( item ): QueueItem =>
-						item.id === action.id
-							? {
-									...item,
-									status: ItemStatus.Processing,
-							  }
-							: item
+				queue: state.queue.map( ( item ): QueueItem =>
+					item.id === action.id
+						? {
+								...item,
+								status: ItemStatus.Processing,
+							}
+						: item
 				),
 			};
 
 		case Type.OperationStart: {
 			return {
 				...state,
-				queue: state.queue.map(
-					( item ): QueueItem =>
-						item.id === action.id
-							? {
-									...item,
-									currentOperation: action.operation,
-							  }
-							: item
+				queue: state.queue.map( ( item ): QueueItem =>
+					item.id === action.id
+						? {
+								...item,
+								currentOperation: action.operation,
+							}
+						: item
 				),
 			};
 		}
@@ -187,7 +183,7 @@ function reducer(
 							? {
 									...item.attachment,
 									...action.item.attachment,
-							  }
+								}
 							: undefined;
 
 					return {
@@ -210,21 +206,20 @@ function reducer(
 				pendingApproval: state.pendingApproval
 					? state.pendingApproval
 					: action.item.status === ItemStatus.PendingApproval
-					? action.id
-					: undefined,
+						? action.id
+						: undefined,
 			};
 
 		case Type.ApproveUpload:
 			return {
 				...state,
-				queue: state.queue.map(
-					( item ): QueueItem =>
-						item.id === action.id
-							? {
-									...item,
-									status: ItemStatus.Processing,
-							  }
-							: item
+				queue: state.queue.map( ( item ): QueueItem =>
+					item.id === action.id
+						? {
+								...item,
+								status: ItemStatus.Processing,
+							}
+						: item
 				),
 				pendingApproval:
 					state.queue.find(

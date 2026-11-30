@@ -58,7 +58,7 @@ export function UploadStatusIndicator() {
 										new Error( 'File upload was cancelled' )
 									),
 							};
-					  } )
+						} )
 					: EMPTY_ARRAY,
 			};
 		},

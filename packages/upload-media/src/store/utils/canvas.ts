@@ -11,7 +11,7 @@ import { getFileBasename } from '../../utils';
 import type { ImageSizeCrop } from '../types';
 
 let canvasWorker:
-	| ReturnType< WorkerCreator< typeof import('../workers/canvas') > >
+	| ReturnType< WorkerCreator< typeof import( '../workers/canvas' ) > >
 	| undefined;
 
 function getCanvasWorker() {

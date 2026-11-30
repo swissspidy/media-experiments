@@ -59,11 +59,7 @@ export async function vipsConvertImageFormat(
 	id: QueueItemId,
 	file: File,
 	type:
-		| 'image/jpeg'
-		| 'image/png'
-		| 'image/webp'
-		| 'image/avif'
-		| 'image/gif',
+		'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif' | 'image/gif',
 	quality: number,
 	interlaced?: boolean
 ) {
