@@ -40,7 +40,7 @@
 		"@wordpress/env": "^12.2.0",
 		"@wordpress/eslint-plugin": "^28.2.0",
 		"@wordpress/prettier-config": "^5.2.0",
-		"@wordpress/scripts": "^37.2.0",
+		"@wordpress/scripts": "^38.0.1",
 		"babel-plugin-react-compiler": "^1.0.0",
 		"eslint": "^10.16.0",
 		"eslint-plugin-oxlint": "~1.99.0",
