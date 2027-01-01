@@ -574,7 +574,7 @@ class REST_Attachments_Controller extends WP_REST_Attachments_Controller {
 		if ( ! empty( $files ) ) {
 			$file = $this->upload_from_file( $files, $headers, $time );
 		} else {
-			$file = $this->upload_from_data( $request->get_body(), $headers, $time );
+			$file = $this->upload_from_data( strval( $request->get_body() ), $headers, $time );
 		}
 
 		remove_filter( 'wp_unique_filename', $filter_filename );
